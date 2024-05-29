@@ -343,16 +343,55 @@ Traversing a Binary Search Tree (BST) involves visiting each node in a specific 
 traversal are Inorder, Preorder, and Postorder. Below, I'll explain each traversal method along with its algorithm and
 time complexity, using the same BST provided earlier.
 
+```text
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12  20
+         \
+          9
+```
+
 #### Inorder Traversal:
 
 In an Inorder Traversal, nodes are visited in the order: left subtree, root, right subtree.
 
 #### Algorithm:
 
-1. Start at the root node.
-2. Traverse the left subtree recursively.
-3. Visit the current node.
-4. Traverse the right subtree recursively.
+1. Traverse the left subtree recursively:
+    - Start from the root (10) and move to its left subtree.
+    - From node 10, move to node 5.
+    - Traverse the left subtree of 5, which is rooted at 2.
+    - Continue traversing the left subtree of 2 until reaching the leftmost node.
+    - Visit the leftmost node (2).
+2. Visit the current node:
+    - After completing the left subtree, visit the current node.
+    - Visit node 5.
+3. Traverse the right subtree recursively:
+    - After visiting the current node, traverse its right subtree recursively.
+    - From node 5, move back up to its parent node 10.
+    - Traverse the right subtree of 10, which is rooted at 15.
+    - Visit the left subtree of 15, which is rooted at 12.
+    - Continue traversing the left subtree of 12 until reaching the leftmost node.
+    - Visit the leftmost node (12).
+4. Visit the current node:
+    - After completing the left subtree, visit the current node.
+    - Visit node 15.
+5. Traverse the right subtree recursively:
+    - After visiting the current node, traverse its right subtree recursively.
+    - From node 15, move back up to its parent node 10.
+    - Traverse the right subtree of 10, which is rooted at 20.
+    - Visit the left subtree of 20.
+    - Visit the leftmost node (20).
+
+Following this sequence, we obtain the Inorder Traversal:
+
+```text
+2 -> 5 -> 8 -> 9 -> 10 -> 12 -> 15 -> 20
+```
+
+Each node is visited after its left subtree has been traversed and before its right subtree is traversed recursively.
 
 #### Time Complexity:
 
@@ -370,9 +409,27 @@ In a Preorder Traversal, nodes are visited in the order: root, left subtree, rig
 
 #### Algorithm:
 
-1. Visit the current node.
-2. Traverse the left subtree recursively.
-3. Traverse the right subtree recursively.
+1. Visit the current node:
+    - Start from the root (10) and visit it first.
+2. Traverse the left subtree recursively:
+    - After visiting the root, move to its left subtree.
+    - From node 10, move to node 5.
+    - Continue traversing the left subtree of 5 until reaching the leftmost node (2).
+    - No further left subtree exists for node 2, so move back up.
+3. Traverse the right subtree recursively:
+    - After completing the left subtree, traverse the right subtree of the current node.
+    - From node 2, move back to its parent node 5.
+    - Traverse the right subtree of 5, which is rooted at 8.
+    - Continue traversing the right subtree of 8 until reaching the rightmost node (9).
+    - No further right subtree exists for node 9, so move back up.
+
+Following this sequence, we obtain the Preorder Traversal:
+
+```text
+10 -> 5 -> 2 -> 8 -> 9 -> 15 -> 12 -> 20
+```
+
+Each node is visited before its left and right subtrees are traversed recursively.
 
 #### Time Complexity:
 
@@ -390,19 +447,32 @@ In a Postorder Traversal, nodes are visited in the order: left subtree, right su
 
 #### Algorithm:
 
-1. Traverse the left subtree recursively.
-2. Traverse the right subtree recursively.
-3. Visit the current node.
+1. Traverse the left subtree recursively:
+    - Starting from the root (10), move to the left subtree.
+    - Traverse the left subtree of 10, which is rooted at 5.
+    - In the left subtree of 5, traverse the left subtree of 5, which is rooted at 2.
+    - No further left subtree exists for node 2, so move back up.
+2. Traverse the right subtree recursively:
+    - After completing the left subtree, traverse the right subtree of the current node.
+    - From node 2, move back to its parent node 5.
+    - Traverse the right subtree of 5, which is rooted at 8.
+    - In the right subtree of 8, traverse the left subtree of 8, which is rooted at 9.
+    - No further left subtree exists for node 9, so move back up.
+3. Visit the current node:
+    - After traversing both left and right subtrees of the current node, visit the current node.
+    - Starting from the root, visit node 10.
 
-#### Time Complexity:
-
-The time complexity of Postorder Traversal is O(n), where n is the number of nodes in the tree.
-
-#### Example (Postorder Traversal of the given BST):
+Following this sequence, we obtain the Postorder Traversal:
 
 ```text
 2 -> 9 -> 8 -> 5 -> 12 -> 20 -> 15 -> 10
 ```
+
+Each node is visited only after its left and right subtrees have been traversed recursively.
+
+#### Time Complexity:
+
+The time complexity of Postorder Traversal is O(n), where n is the number of nodes in the tree.
 
 These traversal methods provide different perspectives on the structure of the tree and are useful for various
 applications such as searching, printing, and evaluating expressions.
