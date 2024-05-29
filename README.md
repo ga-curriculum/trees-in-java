@@ -4,12 +4,6 @@
 
 In the previous lectures, you were introduced to node-based data structures like linked lists. In a traditional linked list, each node is linked to a single other node. However, a tree, another node-based structure, differs in that each node can have links to multiple nodes.
 
-Trees have their own unique nomenclature:
-
-- The topmost node is referred to as the root.
-- Nodes can have parents, children, descendants, and ancestors.
-- Trees are organized into levels, and a key characteristic of a tree is its balance.
-
 ## Learning Objectives
 
 By the end of this lesson, students will be able to:
