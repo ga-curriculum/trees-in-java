@@ -1,0 +1,414 @@
+# ![](https://ga-dash.s3.amazonaws.com/production/assets/logo-9f88ae6c9c3871690e33280fcf557f33.png) Tree Algorithms
+
+| Title           | Type   | Duration | Author               |
+|-----------------|--------|----------|----------------------|
+| Tree Algorithms | Lesson | 3:00     | Suresh Melvin Sigera |
+
+## Learning Objectives
+
+*By the end of this lesson, students will be able to:*
+
+- Explain how the binary search tree works
+- Explain how inorder, preorder and postorder traversal works
+
+### Introduction
+
+In the previous lectures, you were introduced to node-based data structures like linked lists. In a traditional linked
+list, each node is linked to a single other node. However, a tree, another node-based structure, differs in that each
+node can have links to multiple nodes. Below is a simple visualization of a tree:
+
+![](assets/bst_1.png)
+
+In this instance, every node has links directing to two other nodes. For simplicity's sake, we can visually represent
+this tree without displaying all the memory addresses:
+
+![](assets/bst_2.png)
+
+Trees have their own unique nomenclature:
+
+- The topmost node (in our example, "j") is referred to as the root. In our illustration, the root is situated at the
+  apex, as is customary in tree depictions.
+- In our example, we would describe "j" as the parent of "m" and "b." Conversely, "m" and "b" are the children of "j."
+  Similarly, "m" is the parent of "q" and "z," while "q" and "z" are its children.
+- Similar to a family tree, nodes in a tree can have descendants and ancestors. Descendants are all nodes stemming from
+  a particular node, while ancestors are all nodes from which a node originates. In our example, "j" is the ancestor of
+  all other nodes, making all other nodes descendants of "j."
+- Trees are organized into levels, with each level representing a row within the tree. Our example tree consists of
+  three levels:
+- A key characteristic of a tree is its balance. A tree achieves balance when the subtrees of its nodes contain an equal
+  number of nodes.
+
+![](assets/bst_3.png)
+
+For example, the aforementioned tree is considered perfectly balanced. Upon examining each node, you'll notice that its
+two subtrees contain an equal number of nodes. Take the root node ("j"), for instance, which has two subtrees, each
+containing three nodes. This balance holds true for every node in the tree. For instance, node "m" also exhibits two
+subtrees, each housing one node.
+
+Conversely, the subsequent tree is unbalanced:
+
+![](assets/bst_4.png)
+
+As observed, the right subtree of the root contains more nodes than its left subtree, resulting in an imbalance.
+
+### Binary Search Trees
+
+Let's explore the Binary Search Tree (BST) concept in depth before delving into its attributes.
+
+A Binary Search Tree belongs to the family of binary trees, which are hierarchical data structures comprising nodes,
+each having at most two children: a "left" child and a "right" child. What sets a BST apart from a standard binary tree
+is its specific organization of values.
+
+To grasp this concept better, let's dissect the terminology: "binary" and "search."
+
+In essence, a binary tree accommodates nodes with zero, one, or two children.
+
+Now, a binary search tree (BST) is a type of binary tree that adheres to a particular set of regulations:
+
+- Every node may have at most one "left" child and one "right" child.
+- The values within a node's "left" subtree must be inferior to the node's value, while those within its "right" subtree
+  must be superior.
+
+For instance, consider this numerical example of a binary search tree:
+
+```text
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12  20
+```
+
+In this BST:
+
+- The root node is 10.
+- The left subtree of 10 contains values less than 10 (5, 2, 8).
+- The right subtree of 10 contains values greater than 10 (15, 12, 20).
+
+In a BST:
+
+- Each node holds a value.
+- The "left" child of a node harbors a value smaller than the node's value.
+- The "right" child of a node harbors a value greater than the node's value.
+- These principles are applied recursively throughout the tree.
+
+This hierarchical arrangement facilitates efficient search operations within the tree. During a search, comparisons
+steer the process left or right based on whether the sought-after value is lesser or greater than the current node's
+value. This binary search strategy continues until the value is located or determined to be absent from the tree.
+
+Now, let's delineate the prominent features and characteristics of a Binary Search Tree:
+
+1. **Ordered Structure**: BSTs maintain an ordered structure based on the values stored in their nodes. This ordering
+   facilitates operations like searching, insertion, and deletion, offering logarithmic time complexity on average.
+2. **Efficient Searching**: Due to their ordered nature, BSTs enable efficient searching. The binary search algorithm
+   efficiently narrows down the search space by traversing the tree in a binary manner, making comparisons at each node
+   to determine the next step.
+3. **Space Efficiency**: BSTs offer space efficiency in terms of memory consumption. Unlike other tree structures like
+   balanced trees, AVL trees, or red-black trees, BSTs do not require additional balancing mechanisms, resulting in
+   simpler implementations and less memory overhead.
+4. **Dynamic Structure**: BSTs can dynamically adjust their structure through insertion and deletion operations while
+   preserving their ordering property. When a new value is inserted or an existing value is deleted, the tree's
+   structure is adjusted accordingly to maintain the binary search tree properties.
+5. **Versatile Application**: Binary search trees find applications in various domains, including database indexing,
+   dynamic sets, and search algorithms. Their efficient searching capabilities make them valuable in scenarios where
+   quick retrieval of data is essential.
+
+By understanding these features, one can appreciate the utility and significance of Binary Search Trees as a fundamental
+data structure in computer science and software development.
+
+### Search Operation in BST
+
+Searching for a node within a Binary Search Tree (BST) involves traversing the tree based on the value being searched
+for, guided by the BST's ordering property. Here's an explanation of the search process along with its algorithm and
+time complexity:
+
+#### Explanation:
+
+To search for a node with a specific value in a BST:
+
+1. Start at the root node.
+2. Compare the target value with the value of the current node.
+3. If the target value matches the current node's value, return the node.
+4. If the target value is less than the current node's value, move to the left subtree.
+5. If the target value is greater than the current node's value, move to the right subtree.
+6. Repeat steps 2-5 until the target value is found or until reaching a leaf node (indicating the value is not present
+   in the tree).
+
+#### Algorithm
+
+```text
+search(root, target):
+    1. Set current to the root node.
+    2. While current is not null:
+    3.     If target equals current's value, return current.
+    4.     If target is less than current's value, set current to current's left child.
+    5.     If target is greater than current's value, set current to current's right child.
+    6. Return null (indicating target not found).
+```
+
+#### Time Complexity:
+
+The time complexity of searching in a Binary Search Tree is determined by the height of the tree. In a balanced BST,
+where the tree is evenly distributed, the height is logarithmic (log n), resulting in an average-case time complexity of
+O(log n), where n is the number of nodes in the tree.
+
+However, in the worst-case scenario, where the tree is skewed (i.e., resembling a linked list), the height becomes
+linear (n), resulting in a worst-case time complexity of O(n).
+
+#### Example:
+
+Consider the following BST:
+
+```text
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12  20
+```
+
+Let's search for the node with the value 12:
+
+1. Start at the root node (10).
+2. Compare 12 with the root's value (10).
+3. Since 12 is greater than 10, move to the right subtree.
+4. Compare 12 with the value of the current node (15).
+5. Since 12 is less than 15, move to the left subtree.
+6. Compare 12 with the value of the current node (12).
+7. Found the node with the value 12. Return this node.
+
+### Insertion Operation in BST
+
+Inserting a new node into a Binary Search Tree (BST) involves maintaining the tree's ordering property while finding the
+appropriate position for the new node. Below is an explanation of the insertion process along with its algorithm and
+time complexity:
+
+#### Explanation:
+
+To insert a new node with a specific value into a BST:
+
+1. Start at the root node.
+2. Compare the value of the new node with the value of the current node.
+3. If the new node's value is less than the current node's value, move to the left subtree.
+4. If the new node's value is greater than the current node's value, move to the right subtree.
+5. Repeat steps 2-4 until finding an empty spot (a leaf node) where the new node can be inserted.
+6. Insert the new node at that spot while maintaining the BST property.
+
+#### Algorithm:
+
+```text
+insert(root, value):
+    1. If the tree is empty, create a new node with the given value and make it the root.
+    2. Otherwise, start at the root.
+    3. While true:
+    4.     If value is less than the current node's value:
+    5.         If the left child of the current node is null:
+    6.             Create a new node with the given value and set it as the left child of the current node.
+    7.             Break the loop.
+    8.         Else:
+    9.             Move to the left child.
+    10.    Else if value is greater than the current node's value:
+    11.        If the right child of the current node is null:
+    12.            Create a new node with the given value and set it as the right child of the current node.
+    13.            Break the loop.
+    14.        Else:
+    15.            Move to the right child.
+```
+
+#### Time Complexity:
+
+The time complexity of inserting into a Binary Search Tree depends on the height of the tree. In a balanced BST, the
+height is logarithmic (log n), resulting in an average-case time complexity of O(log n), where n is the number of nodes
+in the tree.
+
+However, in the worst-case scenario, where the tree is skewed, the height becomes linear (n), resulting in a worst-case
+time complexity of O(n).
+
+#### Example:
+
+Consider the following BST:
+
+````text
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12  20
+````
+
+Let's insert a new node with the value 9:
+
+1. Start at the root node (10).
+2. Compare 9 with the value of the current node (10).
+3. Since 9 is less than 10, move to the left subtree.
+4. Compare 9 with the value of the current node (5).
+5. Since 9 is greater than 5, move to the right subtree.
+6. Compare 9 with the value of the current node (8).
+7. Since 9 is greater than 8 and the right child of 8 is null, insert the new node with the value 9 as the right child
+   of 8.
+
+After inserting the new node with the value 9 into the given BST, the resulting tree would look like this:
+
+```text
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12  20
+         \
+          9
+```
+
+The new node with the value 9 is inserted as the right child of the node with the value 8, maintaining the BST property
+where all values in the left subtree are less than the node's value, and all values in the right subtree are greater.
+
+### Deletion Operation in BST
+
+Deleting a node from a Binary Search Tree (BST) involves rearranging the tree while maintaining its ordering property.
+Below is an explanation of the deletion process along with its algorithm and time complexity:
+
+#### Explanation:
+
+To delete a node with a specific value from a BST:
+
+1. Start at the root node.
+2. Search for the node to be deleted.
+3. If the node has no children (leaf node), simply remove it from the tree.
+4. If the node has one child, replace the node with its child.
+5. If the node has two children, replace the node with the value of its inorder successor (or predecessor), and then
+   delete the successor (or predecessor) node.
+
+```text
+delete(root, value):
+    1. If the tree is empty, return null.
+    2. Find the node to be deleted:
+    3.     If value is less than the current node's value, move to the left subtree.
+    4.     If value is greater than the current node's value, move to the right subtree.
+    5.     If value equals the current node's value, perform deletion based on the number of children:
+    6.         If the node has no children or one child:
+    7.             Replace the node with its child (or null if it has no children).
+    8.         If the node has two children:
+    9.             Find the inorder successor (or predecessor) of the node.
+    10.            Replace the node's value with the successor's (or predecessor's) value.
+    11.            Recursively delete the successor (or predecessor) node from its subtree.
+```
+
+#### Time Complexity:
+
+The time complexity of deleting a node from a Binary Search Tree depends on the height of the tree. In a balanced BST,
+the height is logarithmic (log n), resulting in an average-case time complexity of O(log n), where n is the number of
+nodes in the tree.
+
+However, in the worst-case scenario, where the tree is skewed, the height becomes linear (n), resulting in a worst-case
+time complexity of O(n).
+
+#### Example:
+
+Consider the following BST:
+
+```text
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12  20
+         \
+          9
+```
+
+Let's delete the node with the value 8:
+
+1. Start at the root node (10).
+2. Compare 8 with the value of the current node (10).
+3. Since 8 is less than 10, move to the left subtree.
+4. Compare 8 with the value of the current node (5).
+5. Since 8 is greater than 5, move to the right subtree.
+6. Compare 8 with the value of the current node (8).
+7. Node with the value 8 is found and has one child (9).
+8. Replace node 8 with its child (9).
+
+The resulting tree after deletion:
+
+```text
+        10
+       /  \
+      5    15
+     / \   / \
+    2   9 12  20
+```
+
+### Traversing Trees
+
+Traversing a Binary Search Tree (BST) involves visiting each node in a specific order. The three common methods of tree
+traversal are Inorder, Preorder, and Postorder. Below, I'll explain each traversal method along with its algorithm and
+time complexity, using the same BST provided earlier.
+
+#### Inorder Traversal:
+
+In an Inorder Traversal, nodes are visited in the order: left subtree, root, right subtree.
+
+#### Algorithm:
+
+1. Start at the root node.
+2. Traverse the left subtree recursively.
+3. Visit the current node.
+4. Traverse the right subtree recursively.
+
+#### Time Complexity:
+
+The time complexity of Inorder Traversal is O(n), where n is the number of nodes in the tree.
+
+#### Example (Inorder Traversal of the given BST):
+
+```text
+2 -> 5 -> 8 -> 9 -> 10 -> 12 -> 15 -> 20
+```
+
+#### Preorder Traversal:
+
+In a Preorder Traversal, nodes are visited in the order: root, left subtree, right subtree.
+
+#### Algorithm:
+
+1. Visit the current node.
+2. Traverse the left subtree recursively.
+3. Traverse the right subtree recursively.
+
+#### Time Complexity:
+
+The time complexity of Preorder Traversal is O(n), where n is the number of nodes in the tree.
+
+#### Example (Preorder Traversal of the given BST):
+
+```text
+10 -> 5 -> 2 -> 8 -> 9 -> 15 -> 12 -> 20
+```
+
+#### Postorder Traversal:
+
+In a Postorder Traversal, nodes are visited in the order: left subtree, right subtree, root.
+
+#### Algorithm:
+
+1. Traverse the left subtree recursively.
+2. Traverse the right subtree recursively.
+3. Visit the current node.
+
+#### Time Complexity:
+
+The time complexity of Postorder Traversal is O(n), where n is the number of nodes in the tree.
+
+#### Example (Postorder Traversal of the given BST):
+
+```text
+2 -> 9 -> 8 -> 5 -> 12 -> 20 -> 15 -> 10
+```
+
+These traversal methods provide different perspectives on the structure of the tree and are useful for various
+applications such as searching, printing, and evaluating expressions.
+
+
+
+
+
+
