@@ -33,7 +33,7 @@ By the end of this lesson, students will be able to:
 8. [Summary and Key Takeaways](#summary-and-key-takeaways)
 
 
-### Introduction to Trees
+## Introduction to Trees
 
 In the previous lectures, you were introduced to node-based data structures like linked lists. In a traditional linked
 list, each node is linked to a single other node. However, a tree, another node-based structure, differs in that each
