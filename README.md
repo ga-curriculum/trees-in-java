@@ -1,17 +1,39 @@
 # ![](https://ga-dash.s3.amazonaws.com/production/assets/logo-9f88ae6c9c3871690e33280fcf557f33.png) Tree Algorithms
 
-| Title           | Type   | Duration | Author               |
-|-----------------|--------|----------|----------------------|
-| Tree Algorithms | Lesson | 3:00     | Suresh Melvin Sigera |
+## Introduction
+
+In the previous lectures, you were introduced to node-based data structures like linked lists. In a traditional linked list, each node is linked to a single other node. However, a tree, another node-based structure, differs in that each node can have links to multiple nodes.
+
+Trees have their own unique nomenclature:
+
+- The topmost node is referred to as the root.
+- Nodes can have parents, children, descendants, and ancestors.
+- Trees are organized into levels, and a key characteristic of a tree is its balance.
 
 ## Learning Objectives
 
-*By the end of this lesson, students will be able to:*
+By the end of this lesson, students will be able to:
 
-- Explain how the binary search tree works
-- Explain how inorder, preorder and postorder traversal works
+- Understand the structure and terminology of trees, including nodes, roots, parents, children, descendants, and ancestors.
+- Explain the concept and properties of Binary Search Trees (BST), including their ordered structure and efficient search operations.
+- Implement search, insertion, and deletion operations in a BST, maintaining its ordering property.
+- Perform tree traversals (Inorder, Preorder, Postorder) and understand their use cases.
+- Evaluate the time and space complexities of BST operations and identify scenarios where BSTs are advantageous.
 
-### Introduction
+
+## Course Overview (180 minutes)
+
+1. [Introduction](#introduction-to-trees)
+2. [How Selection Sort Works](#how-selection-sort-works)
+3. [Key Characteristics](#key-characteristics)
+4. [Time and Space Complexity](#time-and-space-complexity)
+5. [Advantages](#advantages)
+6. [Disadvantages](#disadvantages)
+7. [Implementation in Java](#implementation-in-java)
+8. [Summary and Key Takeaways](#summary-and-key-takeaways)
+
+
+### Introduction to Trees
 
 In the previous lectures, you were introduced to node-based data structures like linked lists. In a traditional linked
 list, each node is linked to a single other node. However, a tree, another node-based structure, differs in that each
