@@ -24,13 +24,14 @@ By the end of this lesson, students will be able to:
 ## Course Overview (180 minutes)
 
 1. [Introduction](#introduction-to-trees)
-2. [How Selection Sort Works](#how-selection-sort-works)
-3. [Key Characteristics](#key-characteristics)
-4. [Time and Space Complexity](#time-and-space-complexity)
-5. [Advantages](#advantages)
-6. [Disadvantages](#disadvantages)
-7. [Implementation in Java](#implementation-in-java)
-8. [Summary and Key Takeaways](#summary-and-key-takeaways)
+2. [Tree Terminology and Structure](#tree-terminology-and-structure)
+3. [Binary Search Trees](#binary-search-trees)
+4. [Search Operation in BST](#search-operation-in-bst)
+5. [Insertion Operation in BST](#insertion-operation-in-bst)
+6. [Deletion Operation in BST](#deletion-operation-in-bst)
+7. [Traversing Trees](#traversing-trees)
+8. [Implementation in Java](#implementation-in-java)
+9. [Summary and Key Takeaways](#summary-and-key-takeaways)
 
 
 ## Introduction to Trees
@@ -73,7 +74,7 @@ Conversely, the subsequent tree is unbalanced:
 
 As observed, the right subtree of the root contains more nodes than its left subtree, resulting in an imbalance.
 
-### Binary Search Trees
+## Binary Search Trees
 
 Let's explore the Binary Search Tree (BST) concept in depth before delving into its attributes.
 
@@ -138,7 +139,7 @@ Now, let's delineate the prominent features and characteristics of a Binary Sear
 By understanding these features, one can appreciate the utility and significance of Binary Search Trees as a fundamental
 data structure in computer science and software development.
 
-### Search Operation in BST
+## Search Operation in BST
 
 Searching for a node within a Binary Search Tree (BST) involves traversing the tree based on the value being searched
 for, guided by the BST's ordering property. Here's an explanation of the search process along with its algorithm and
@@ -199,7 +200,7 @@ Let's search for the node with the value 12:
 6. Compare 12 with the value of the current node (12).
 7. Found the node with the value 12. Return this node.
 
-### Insertion Operation in BST
+## Insertion Operation in BST
 
 Inserting a new node into a Binary Search Tree (BST) involves maintaining the tree's ordering property while finding the
 appropriate position for the new node. Below is an explanation of the insertion process along with its algorithm and
@@ -284,7 +285,7 @@ After inserting the new node with the value 9 into the given BST, the resulting 
 The new node with the value 9 is inserted as the right child of the node with the value 8, maintaining the BST property
 where all values in the left subtree are less than the node's value, and all values in the right subtree are greater.
 
-### Deletion Operation in BST
+## Deletion Operation in BST
 
 Deleting a node from a Binary Search Tree (BST) involves rearranging the tree while maintaining its ordering property.
 Below is an explanation of the deletion process along with its algorithm and time complexity:
@@ -359,7 +360,7 @@ The resulting tree after deletion:
     2   9 12  20
 ```
 
-### Traversing Trees
+## Traversing Trees
 
 Traversing a Binary Search Tree (BST) involves visiting each node in a specific order. The three common methods of tree
 traversal are Inorder, Preorder, and Postorder. Below, I'll explain each traversal method along with its algorithm and
