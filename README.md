@@ -397,12 +397,6 @@ Each node is visited after its left subtree has been traversed and before its ri
 
 The time complexity of Inorder Traversal is O(n), where n is the number of nodes in the tree.
 
-#### Example (Inorder Traversal of the given BST):
-
-```text
-2 -> 5 -> 8 -> 9 -> 10 -> 12 -> 15 -> 20
-```
-
 #### Preorder Traversal:
 
 In a Preorder Traversal, nodes are visited in the order: root, left subtree, right subtree.
@@ -434,12 +428,6 @@ Each node is visited before its left and right subtrees are traversed recursivel
 #### Time Complexity:
 
 The time complexity of Preorder Traversal is O(n), where n is the number of nodes in the tree.
-
-#### Example (Preorder Traversal of the given BST):
-
-```text
-10 -> 5 -> 2 -> 8 -> 9 -> 15 -> 12 -> 20
-```
 
 #### Postorder Traversal:
 
@@ -476,9 +464,3 @@ The time complexity of Postorder Traversal is O(n), where n is the number of nod
 
 These traversal methods provide different perspectives on the structure of the tree and are useful for various
 applications such as searching, printing, and evaluating expressions.
-
-
-
-
-
-
