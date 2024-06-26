@@ -1,5 +1,3 @@
-import java.util.Scanner;
-
 class BST {
     private BSTNode root;
 
@@ -100,21 +98,20 @@ class BST {
 
     /* Function to search for an element recursively */
     private boolean search(BSTNode r, int val) {
-        boolean found = false;
-        while ((r != null) && !found) {
-            int rval = r.getData();
-            if (val < rval)
-                r = r.getLeft();
-            else if (val > rval)
-                r = r.getRight();
-            else {
-                found = true;
-                break;
-            }
-            found = search(r, val);
+        if (r == null) {
+            return false;  // Base case: value not found
         }
-        return found;
+
+        int rval = r.getData();
+        if (val < rval) {
+            return search(r.getLeft(), val);  // Search in the left subtree
+        } else if (val > rval) {
+            return search(r.getRight(), val);  // Search in the right subtree
+        } else {
+            return true;  // Base case: value found
+        }
     }
+
 
     /* Function for inorder traversal */
     public void inorder() {
@@ -153,5 +150,50 @@ class BST {
             postorder(r.getRight());
             System.out.print(r.getData() + " ");
         }
+    }
+
+    public static void main(String[] args) {
+        BST bst = new BST();
+
+        /* Test insertions */
+        System.out.println("Inserting values 10, 5, 15, 3, 7, 13, 17 into the BST.");
+        int[] valuesToInsert = {10, 5, 15, 3, 7, 13, 17};
+        for (int value : valuesToInsert) {
+            bst.insert(value);
+        }
+
+        /* Test inorder traversal */
+        System.out.print("Inorder traversal: ");
+        bst.inorder();
+        System.out.println();
+
+        /* Test preorder traversal */
+        System.out.print("Preorder traversal: ");
+        bst.preorder();
+        System.out.println();
+
+        /* Test postorder traversal */
+        System.out.print("Postorder traversal: ");
+        bst.postorder();
+        System.out.println();
+
+        /* Test countNodes */
+        System.out.println("Number of nodes in the tree: " + bst.countNodes());
+
+        /* Test search */
+        int searchValue = 7;
+        System.out.println("Searching for value " + searchValue + ": " + (bst.search(searchValue) ? "found" : "not found"));
+
+        searchValue = 20;
+        System.out.println("Searching for value " + searchValue + ": " + (bst.search(searchValue) ? "found" : "not found"));
+
+        /* Test deletion */
+        int valueToDelete = 10;
+        System.out.println("Deleting value " + valueToDelete);
+        bst.delete(valueToDelete);
+
+        System.out.print("Inorder traversal after deletion: ");
+        bst.inorder();
+        System.out.println();
     }
 }
