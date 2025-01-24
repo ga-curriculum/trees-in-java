@@ -13,6 +13,7 @@ A Tree is a non-linear and hierarchical data structure consisting of nodes where
 - Each **parent node** may have multiple **child nodes** connected by **edges**.
 - Nodes without children are **leaf nodes**.
 
+![A visual representation of a tree data structure showing nodes and their relationships](./assets/Trees.png)
 ### Terminologies in tree data structures
 - **Sibling nodes** : The nodes that share the same parent node are called sibling nodes.
 - **Internal nodes** : Nodes with at least one child node are called internal nodes.
@@ -96,3 +97,7 @@ public class TreeDemo {
     }
 }
 ```
+## Final reflections
+- A tree is a non-linear data structure that represents data in a hierarchical manner, with nodes connected by edges, resembling a tree structure with a root node at the top and branches extending downwards. 
+- The root node of the tree is considered the starting point for traversing the structure. 
+- The average operational time complexity of a tree data structure is O(n).

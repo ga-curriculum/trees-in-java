@@ -8,7 +8,7 @@
 - Implement and use a binary search tree data structure in Java programs
 
 ## The need for binary search trees
-A normal tree data structure requires a time complexity of O(n) for insert, search and delete operations. A binary search tree uses divide and conquer approach to optimize the time complexity of these operations to O(n)
+A normal tree data structure requires a time complexity of O(n) for insert, search and delete operations. A binary search tree uses divide and conquer approach to optimize the time complexity of these operations to O(n).
 
 ## The binary search tree (BST)
 The binary search tree is a type of tree data structure with the following additional rules.
@@ -32,24 +32,33 @@ left node < parent node < right node
 ```
 If this rule is also satisfied, then the binary tree can be called as a **binary search tree**.
 
+![Image showing the difference between binary tree and binary search tree](./assets/BST.png)
+
 ### Advantages of BST
-- Searching an element in the Binary search tree is easy as we always have a hint that which subtree has the desired element.
+- Searching an element in the binary search tree is easy as we always have a hint that which subtree has the desired element.
 - Insertion and deletion operations are faster in BST compared to even linear data structures such as array and linked lists.
+- A binary search tree is a data structure that naturally lends itself to recursive operations. Its structure mirrors the way recursive algorithms would traverse it, effectively creating a "recursion tree" that visually represents the recursive calls made during operations like searching or traversing the BST. 
 
 ## Types of BST
 ### Full BST
+![Two images showing examples of full binary search trees](./assets/FullBST.png)
 A full BST, also known as a strict BST or proper BST, is one in which all the nodes contain either 0 or 2 children.
 
 ### Balanced BST
-A Balanced BST is one in which the height of the left and right subtrees of any node differ by at most one. It ensures that the height of the tree is always `𝑂(log⁡ 𝑛)` where `n` is the number of nodes. This structure guarantees optimal time complexity for all BST operations. Balanced BSTs are also full BSTs.
+![Two images showing examples of balanced binary search trees](./assets/BalancedBST.png)
+A Balanced BST is one in which the height of the left and right subtrees of any node differ by at most one. It ensures that traversing the height of the tree is always `𝑂(log⁡ 𝑛)` where `n` is the number of nodes. This structure guarantees optimal time complexity for all BST operations. Balanced BSTs are also full BSTs.
+
 
 ### Perfect BST
+![An image showing an example of a perfect binary search tree](./assets/PerfectBST.png)
 A perfect BST is one in which all the internal nodes have 2 child nodes and all the leaf nodes are at the same depth. Perfect BSTs are also full and Balanced BSTs.
 
 ### Unbalanced BST
+![Two images showing examples of unbalanced binary search trees](./assets/UnbalancedBST.png)
 An Unbalanced BST does not maintain strict conditions regarding the height of the left and right subtrees. Consequently, unbalanced BSTs can have a much greater height for large datasets, leading to inefficiencies. The average time complexity of operations in unbalanced BSTs are always above `O(log n)`. 
 
 ### Degenerate BST
+![Three images showing examples of degenerate binary search trees](./assets/DegenerateBST.png)
 A degenerate BST is a type of unbalanced BST in which all the internal nodes have only one child node. They are termed as degenerate because they have the worst time complexity `O(n)` of insert, delete and search operations among all types of BSTs. In other words, a BST that has degenerated into a singly linked list is called a degenerate BST. If all the internal nodes have only a left child node, then its called left-skewed degenerate BST. If all the internal nodes have only a right child node, then its called right-skewed degenerate BST. 
 
 ## Implementation of a BST node class
@@ -133,4 +142,23 @@ public class BSTDemo {
     }
 }
 ```
+## Final reflections
+A Binary Search Tree (BST):
+1. Is a tree where each node can have at most two children, and the left child's value is smaller, while the right child's value is larger than the parent node.
+2. Implements insertion, in-order traversal, and search using recursive helper methods.
+3. Might have varied time complexity for its operations, depending on its type. The best case is O(log n) for a Balanced BST. The worst case is O(n) for a degenerate BST, which is equivalent to a linked list.
+
+## Independent practice
+(20 min)
+
+Implement a library management program using Binary Search Tree (BST) to handle the following tasks:
+- Define a `BSTNode` class to represent each node of the BST.
+- Define a `LibraryBST` class with methods for:
+   - Insertion (`insert`).
+   - In-order Traversal (`printInOrder`).
+   - Searching (`search`).
+- In the `main` method:
+  1. Insert the following Book IDs into the BST: `101`, `89`, `145`, `72`, `99`, `120`, `160`.
+  2. Print the Book IDs in **ascending order** using an **in-order traversal**.
+  3. Search for a Book ID (user input) to determine if it is available in the library.
 
